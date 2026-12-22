@@ -1,0 +1,8 @@
+{
+  "name": "BridgeTalk — Indian Sign Language Translator",
+  "short_name": "BridgeTalk",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eff6ff",
+  "theme_color": "#1e40af"
+}

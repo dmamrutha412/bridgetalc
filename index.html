@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BridgeTalk — Indian Sign Language Translator</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1e40af" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">🤟</span>
+        <div>
+          <h1>BridgeTalk</h1>
+          <p class="subtitle">Indian Sign Language Translator · IDT Project</p>
+        </div>
+      </div>
+      <nav>
+        <a href="#translator">Translator</a>
+        <a href="#objectives">8 Objectives</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#learn">Learn ISL</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Offline-Ready · Real-Time · Multilingual</span>
+      <h2>Bridging Communication Beyond Words</h2>
+      <p>
+        Bidirectional Indian Sign Language (ISL) translation using live camera input,
+        21-point hand landmark tracking, multilingual speech output (English, Kannada, Hindi),
+        and an animated Text-to-Sign avatar.
+      </p>
+      <div class="hero-actions">
+        <a href="#translator" class="btn primary">Launch Translator</a>
+        <button id="btnEmergency" class="btn danger">🚨 Emergency One-Tap</button>
+      </div>
+    </section>
+
+    <section id="translator" class="card workspace">
+      <div class="section-head">
+        <h3>Bidirectional ISL Translator</h3>
+        <div class="lang-select">
+          <label for="language">Output Language:</label>
+          <select id="language">
+            <option value="en-IN">English</option>
+            <option value="kn-IN">ಕನ್ನಡ (Kannada)</option>
+            <option value="hi-IN">हिन्दी (Hindi)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <!-- Sign to Text / Speech -->
+        <div class="panel">
+          <h4>1. Camera → Text &amp; Speech</h4>
+          <div class="video-wrap">
+            <video id="webcam" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+            <div id="cameraStatus" class="status-pill">Camera Off</div>
+          </div>
+          <div class="controls">
+            <button id="startCam" class="btn primary">Start Camera</button>
+            <button id="stopCam" class="btn secondary" disabled>Stop</button>
+            <button id="demoSign" class="btn secondary">Simulate Demo Sign</button>
+          </div>
+          <div class="output-box">
+            <span class="label">Detected Phrase:</span>
+            <p id="detectedText">Waiting for gesture...</p>
+            <button id="speakBtn" class="btn small">🔊 Speak Output</button>
+          </div>
+        </div>
+
+        <!-- Text to Sign Avatar -->
+        <div class="panel">
+          <h4>2. Text → Sign Avatar</h4>
+          <div class="avatar-stage">
+            <svg id="signAvatar" viewBox="0 0 200 220" width="180" height="200" aria-label="Sign Language Avatar">
+              <!-- Head -->
+              <circle cx="100" cy="48" r="24" fill="#fde68a" stroke="#1e3a8a" stroke-width="3"/>
+              <circle cx="92" cy="44" r="3" fill="#1e3a8a"/>
+              <circle cx="108" cy="44" r="3" fill="#1e3a8a"/>
+              <path d="M92 56 Q100 63 108 56" fill="none" stroke="#1e3a8a" stroke-width="2.5" stroke-linecap="round"/>
+              <!-- Torso -->
+              <rect x="66" y="76" width="68" height="84" rx="20" fill="#2563eb"/>
+              <!-- Left Arm -->
+              <g id="leftArm" transform="rotate(15 66 90)">
+                <rect x="44" y="84" width="22" height="62" rx="11" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+                <circle cx="55" cy="148" r="10" fill="#fde68a" stroke="#1e3a8a" stroke-width="2"/>
+              </g>
+              <!-- Right Arm -->
+              <g id="rightArm" transform="rotate(-15 134 90)">
+                <rect x="134" y="84" width="22" height="62" rx="11" fill="#60a5fa" stroke="#1e3a8a" stroke-width="2"/>
+                <circle cx="145" cy="148" r="10" fill="#fde68a" stroke="#1e3a8a" stroke-width="2"/>
+              </g>
+            </svg>
+            <div id="avatarCaption" class="avatar-caption">Idle</div>
+          </div>
+          <div class="input-row">
+            <input id="textInput" type="text" placeholder="Type: hello, thank you, help, doctor, school..." />
+            <button id="translateBtn" class="btn primary">Sign It</button>
+          </div>
+          <div class="quick-chips">
+            <button class="chip" data-phrase="Hello">Hello</button>
+            <button class="chip" data-phrase="Thank You">Thank You</button>
+            <button class="chip" data-phrase="Help">Help</button>
+            <button class="chip" data-phrase="Doctor">Doctor</button>
+            <button class="chip" data-phrase="Emergency">Emergency</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="objectives" class="card">
+      <h3>8 Objectives</h3>
+      <div class="grid-4">
+        <div class="mini-card"><h5>Real-Time ISL</h5><p>Low-latency sign translation directly in the browser.</p></div>
+        <div class="mini-card"><h5>Bridge Gaps</h5><p>Inclusive communication for Deaf &amp; Hard-of-Hearing users.</p></div>
+        <div class="mini-card"><h5>Standardization</h5><p>Supports consistent Indian Sign Language representation.</p></div>
+        <div class="mini-card"><h5>Multilingual</h5><p>Outputs in English, Kannada (ಕನ್ನಡ), and Hindi (हिन्दी).</p></div>
+        <div class="mini-card"><h5>Offline Mode</h5><p>Works in rural areas via Service Worker caching.</p></div>
+        <div class="mini-card"><h5>Low-Cost</h5><p>Runs on standard smartphones and laptop webcams.</p></div>
+        <div class="mini-card"><h5>ISL Education</h5><p>Interactive learning cards for students and families.</p></div>
+        <div class="mini-card"><h5>Emergency SOS</h5><p>One-tap audio and visual alert for critical situations.</p></div>
+      </div>
+    </section>
+
+    <section id="architecture" class="card">
+      <h3>System Architecture</h3>
+      <div class="pipeline">
+        <div class="step"><strong>1. Camera Input</strong><span>WebRTC / getUserMedia</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><strong>2. MediaPipe 21 Points</strong><span>Hand Tracking &amp; Pose</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><strong>3. CNN Model</strong><span>85%+ Target Accuracy</span></div>
+        <div class="arrow">→</div>
+        <div class="step"><strong>4. Output Module</strong><span>Text, Speech &amp; Avatar</span></div>
+      </div>
+    </section>
+
+    <section id="learn" class="card">
+      <h3>ISL Quick Learning Module</h3>
+      <div class="grid-4" id="learnGrid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>BridgeTalk · Dept. of Computer Science · Indian Sign Language Translator (Prototype v1.0)</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
